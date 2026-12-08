@@ -128,11 +128,11 @@
     color: var(--brand);
     translate: 3px -3px;
   }
-}
 
-/* github tile */
-.card[data-brand='github']:hover .icon {
-  color: var(--bg);
+  /* github tile */
+  .card[data-brand='github']:hover .icon {
+    color: var(--bg);
+  }
 }
 
 .card:active {

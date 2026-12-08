@@ -34,7 +34,7 @@ export default function Skills() {
                 className={styles.tiles}
                 initial="hidden"
                 whileInView="show"
-                viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+                viewport={{ once: true, margin: '0px 0px -40px 0px' }}
                 transition={{ staggerChildren: 0.06, delayChildren: 0.1 }}
               >
                 {group.skills.map((skill) => (
@@ -53,7 +53,7 @@ export default function Skills() {
                 className={styles.tiles}
                 initial="hidden"
                 whileInView="show"
-                viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+                viewport={{ once: true, margin: '0px 0px -40px 0px' }}
                 transition={{ staggerChildren: 0.06, delayChildren: 0.1 }}
               >
                 {learning.map((skill) => (

@@ -10,8 +10,8 @@ export function Reveal({ children, delay = 0, y = 32, className, as = 'div' }) {
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '0px 0px -12% 0px' }}
-      transition={{ duration: 0.8, ease, delay }}
+      viewport={{ once: true, margin: '0px 0px -40px 0px' }}
+      transition={{ duration: 0.7, ease, delay }}
     >
       {children}
     </Tag>
@@ -25,7 +25,7 @@ export function RevealText({ text, as = 'h2', className, delay = 0, onMount = fa
 
   const trigger = onMount
     ? { animate: 'show' }
-    : { whileInView: 'show', viewport: { once: true, margin: '0px 0px -10% 0px' } }
+    : { whileInView: 'show', viewport: { once: true, margin: '0px 0px -40px 0px' } }
 
   return (
     <Tag

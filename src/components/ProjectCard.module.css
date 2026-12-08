@@ -7,9 +7,6 @@
   transition: border-color 0.3s;
 }
 
-.card:hover {
-  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
-}
 
 /* spotlight */
 .card::before {
@@ -26,8 +23,14 @@
   pointer-events: none;
 }
 
-.card:hover::before {
-  opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  }
+
+  .card:hover::before {
+    opacity: 1;
+  }
 }
 
 .imageWrap {

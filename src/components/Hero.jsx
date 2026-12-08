@@ -8,6 +8,7 @@ import {
   useTransform,
 } from 'motion/react'
 import { profile } from '../data/profile'
+import { useMediaQuery } from '../hooks/useMediaQuery'
 import DownloadMenu from './DownloadMenu'
 import Magnetic from './Magnetic'
 import { RevealText } from './Reveal'
@@ -26,8 +27,10 @@ export default function Hero() {
   const { name, role, intro, photo, downloads } = profile
   const ref = useRef(null)
   const reduce = useReducedMotion()
+  const small = useMediaQuery('(max-width: 760px)')
+  const still = reduce || small
 
-  // parallax
+  // parallax (desktop only)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const textY = useTransform(scrollYProgress, [0, 1], [0, 120])
   const photoY = useTransform(scrollYProgress, [0, 1], [0, -80])
@@ -61,7 +64,7 @@ export default function Hero() {
   return (
     <section id="top" ref={ref} className={styles.hero}>
       <div className={`container ${styles.grid}`}>
-        <motion.div style={reduce ? undefined : { y: textY, opacity: fade }}>
+        <motion.div style={still ? undefined : { y: textY, opacity: fade }}>
           <motion.p className={styles.status} {...fadeUp(0.1)}>
             <span className={styles.dot} aria-hidden="true" />
             Available for OJT
@@ -88,7 +91,7 @@ export default function Hero() {
 
         <motion.div
           className={styles.photoWrap}
-          style={reduce ? undefined : { y: photoY }}
+          style={still ? undefined : { y: photoY }}
           initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, ease, delay: 0.3 }}

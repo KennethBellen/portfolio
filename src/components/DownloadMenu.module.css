@@ -69,3 +69,14 @@
   font-size: 0.82rem;
   color: var(--muted);
 }
+
+@media (max-width: 760px) {
+  .menu {
+    right: 0;
+    min-width: 0;
+  }
+
+  .item {
+    padding: 13px 14px;
+  }
+}

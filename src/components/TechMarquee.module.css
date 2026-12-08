@@ -7,9 +7,10 @@
 }
 
 .track {
+  --gap: 48px;
   display: flex;
   width: max-content;
-  gap: 48px;
+  gap: var(--gap);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -45,7 +46,22 @@
 @keyframes scroll {
   to {
     /* half = one full copy, plus half the gap */
-    transform: translateX(calc(-50% - 24px));
+    transform: translateX(calc(-50% - var(--gap) / 2));
+  }
+}
+
+@media (max-width: 760px) {
+  .band {
+    padding: 18px 0;
+  }
+
+  .track {
+    --gap: 32px;
+    animation-duration: 35s;
+  }
+
+  .item {
+    font-size: 0.85rem;
   }
 }
 
