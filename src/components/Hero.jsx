@@ -8,6 +8,7 @@ import {
   useTransform,
 } from 'motion/react'
 import { profile } from '../data/profile'
+import DownloadMenu from './DownloadMenu'
 import Magnetic from './Magnetic'
 import { RevealText } from './Reveal'
 import styles from './Hero.module.css'
@@ -22,7 +23,7 @@ const fadeUp = (delay) => ({
 })
 
 export default function Hero() {
-  const { name, role, intro, photo, resume } = profile
+  const { name, role, intro, photo, downloads } = profile
   const ref = useRef(null)
   const reduce = useReducedMotion()
 
@@ -76,11 +77,7 @@ export default function Hero() {
           </motion.p>
 
           <motion.div className={styles.buttons} {...fadeUp(0.85)}>
-            <Magnetic>
-              <a href={resume} className="btn btn-primary" download>
-                Download resume
-              </a>
-            </Magnetic>
+            <DownloadMenu items={downloads} name={name} />
             <Magnetic>
               <a href="#contact" className="btn">
                 Get in touch

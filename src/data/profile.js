@@ -2,7 +2,7 @@
 
 export const profile = {
   name: 'Kenneth Bellen',
-  role: 'Web & mobile developer',
+  role: 'Software developer',
 
   intro:
     "I'm a fourth-year Information Technology student at CCDI Sorsogon with a passion for building web and mobile applications. I work with technologies such as React Native, Laravel, and Supabase, developing practical and user-focused solutions. I enjoy exploring new technologies, improving my development skills, and turning ideas into functional applications. I'm continuously learning and looking forward to opportunities where I can contribute, collaborate, and grow as a developer.",
@@ -26,8 +26,11 @@ export const profile = {
     setup: '[On-site / Hybrid / Remote]',
   },
 
-  // resume
-  resume: '/resume.pdf',
+  // resume / cv
+  downloads: [
+    { label: 'Resume', detail: 'Short, 1 page', file: '/resume.pdf' },
+    { label: 'CV', detail: 'Full details', file: '/cv.pdf' },
+  ],
 
   links: {
     email: 'kennethdelapenabellen@gmail.com',
