@@ -1,0 +1,169 @@
+.text {
+  color: var(--muted);
+  margin-bottom: 32px;
+}
+
+/* 2 x 2 cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 16px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  transition: border-color 0.3s, box-shadow 0.3s, translate 0.3s;
+}
+
+/* room for arrow */
+.card:has(.arrow) {
+  padding-right: 48px;
+}
+
+/* logo tile */
+.icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  font-size: 1.4rem;
+  color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 14%, transparent);
+  transition: background-color 0.3s, color 0.3s, scale 0.3s;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.label {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.link {
+  font-weight: 500;
+  text-decoration: none;
+  overflow-wrap: break-word;
+}
+
+/* clickable card */
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.card:has(.link:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* arrow */
+.arrow {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-size: 1.1rem;
+  color: var(--muted);
+  transition: color 0.3s, translate 0.3s;
+}
+
+.copy {
+  position: relative; /* above card link */
+  z-index: 1;
+  flex-shrink: 0;
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.copy:hover {
+  color: var(--text);
+  border-color: var(--muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    translate: 0 -4px;
+    border-color: color-mix(in srgb, var(--brand) 60%, var(--border));
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--brand) 25%, transparent),
+      0 12px 32px -12px color-mix(in srgb, var(--brand) 55%, transparent);
+  }
+
+  .card:hover .icon {
+    scale: 1.08;
+    color: #fff;
+    background: var(--brand);
+  }
+
+  .card:hover .arrow {
+    color: var(--brand);
+    translate: 3px -3px;
+  }
+}
+
+/* github tile */
+.card[data-brand='github']:hover .icon {
+  color: var(--bg);
+}
+
+.card:active {
+  scale: 0.98;
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .grid > * {
+    min-width: 0;
+  }
+
+  .card {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .icon,
+  .arrow {
+    transition: none;
+  }
+}

@@ -1,0 +1,117 @@
+/* group rows */
+.groups {
+  display: flex;
+  flex-direction: column;
+}
+
+.group {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 24px;
+  align-items: center;
+  padding: 22px 0;
+  border-top: 1px dashed var(--border);
+}
+
+.group:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.groupTitle {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+/* tiles */
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tile {
+  width: 112px;
+  height: 104px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  cursor: default;
+  transition: border-color 0.3s, background-color 0.3s, box-shadow 0.3s, translate 0.3s;
+}
+
+.icon {
+  font-size: 2rem;
+  color: var(--brand);
+  transition: scale 0.3s, filter 0.3s;
+}
+
+.name {
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.2;
+  padding: 0 6px;
+  transition: color 0.3s;
+}
+
+/* hover glow */
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover {
+    translate: 0 -4px;
+    border-color: color-mix(in srgb, var(--brand) 60%, var(--border));
+    background: color-mix(in srgb, var(--brand) 8%, var(--surface));
+    box-shadow: 0 12px 30px -12px color-mix(in srgb, var(--brand) 60%, transparent);
+  }
+
+  .tile:hover .icon {
+    scale: 1.12;
+    filter: drop-shadow(0 0 10px color-mix(in srgb, var(--brand) 70%, transparent));
+  }
+
+  .tile:hover .name {
+    color: var(--text);
+  }
+}
+
+/* light theme */
+:global([data-theme='light']) .icon {
+  color: color-mix(in srgb, var(--brand) 85%, black);
+}
+
+@media (max-width: 760px) {
+  .group {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .tiles {
+    gap: 10px;
+  }
+
+  .tile {
+    width: calc((100% - 20px) / 3);
+    height: 92px;
+  }
+
+  .icon {
+    font-size: 1.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .icon {
+    transition: none;
+  }
+}
