@@ -4,7 +4,9 @@
   display: flex;
   align-items: center;
   padding: calc(var(--nav-h) + 64px) 0 112px;
-  overflow: hidden;
+  /* clip the glow sideways only, so the download menu can hang below */
+  overflow-x: clip;
+  z-index: 2;
 }
 
 /* glow */
