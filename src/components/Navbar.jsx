@@ -37,9 +37,6 @@ export default function Navbar({ theme, onToggleTheme }) {
     >
       <nav className={`container ${styles.inner}`} aria-label="Main">
         <a href="#top" className={styles.logo} onClick={() => setOpen(false)}>
-          {profile.avatar && (
-            <img className={styles.avatar} src={profile.avatar} alt="" width="44" height="44" />
-          )}
           {profile.name}
         </a>
 

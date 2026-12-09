@@ -18,27 +18,8 @@
 }
 
 .logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
   font-weight: 600;
   text-decoration: none;
-}
-
-/* nav avatar */
-.avatar {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
-  transition: scale 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .logo:hover .avatar {
-    scale: 1.08;
-  }
 }
 
 .links {
@@ -110,16 +91,6 @@
     margin-left: auto;
   }
 
-  /* smaller brand on phones */
-  .logo {
-    gap: 8px;
-    font-size: 0.95rem;
-  }
-
-  .avatar {
-    width: 34px;
-    height: 34px;
-  }
 
   .menuBtn {
     display: grid;

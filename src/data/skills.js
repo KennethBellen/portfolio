@@ -1,6 +1,8 @@
 // skills
 import { GrMysql } from 'react-icons/gr'
+import { TbBrandCSharp } from 'react-icons/tb'
 import {
+  SiCplusplus,
   SiCss,
   SiExpo,
   SiGit,
@@ -21,6 +23,8 @@ export const skillGroups = [
     skills: [
       { name: 'JavaScript', icon: SiJavascript, color: '#F7DF1E' },
       { name: 'PHP', icon: SiPhp, color: '#8892BF' },
+      { name: 'C++', icon: SiCplusplus, color: '#659AD2' },
+      { name: 'C#', icon: TbBrandCSharp, color: '#9B4F96' },
       { name: 'HTML', icon: SiHtml5, color: '#E34F26' },
       { name: 'CSS', icon: SiCss, color: '#2965F1' },
     ],
