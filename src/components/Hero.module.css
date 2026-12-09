@@ -79,6 +79,11 @@
   display: block;
 }
 
+.greet,
+.who {
+  display: inline;
+}
+
 .role {
   color: var(--accent);
 }
@@ -175,21 +180,37 @@
 
   .photoWrap {
     order: -1;
-    width: 104px;
+    width: 152px;
+  }
+
+  .photo {
+    border-width: 3px;
+    box-shadow:
+      0 0 0 6px color-mix(in srgb, var(--accent) 10%, transparent),
+      0 24px 48px -24px rgba(0, 0, 0, 0.6);
   }
 
   .status {
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
 
   .name {
-    font-size: clamp(2rem, 9vw, 2.5rem);
-    margin-bottom: 16px;
+    font-size: clamp(2.1rem, 10vw, 2.6rem);
+    line-height: 1.08;
+    margin-bottom: 18px;
+  }
+
+  /* name on its own line */
+  .greet,
+  .who {
+    display: block;
   }
 
   .intro {
-    font-size: 0.98rem;
-    margin-bottom: 26px;
+    font-size: 1rem;
+    line-height: 1.65;
+    text-wrap: pretty;
+    margin-bottom: 24px;
   }
 
   /* full-width buttons */

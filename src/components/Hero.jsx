@@ -71,7 +71,11 @@ export default function Hero() {
           </motion.p>
 
           <h1 className={styles.name} aria-label={`Hi, I'm ${name}. ${role}.`}>
-            <RevealText as="span" text={`Hi, I'm ${name}.`} onMount delay={0.2} />
+            {/* greeting + name: one line on desktop, two on phones */}
+            <span className={styles.greetLine}>
+              <RevealText as="span" text="Hi, I'm" className={styles.greet} onMount delay={0.2} />{' '}
+              <RevealText as="span" text={`${name}.`} className={styles.who} onMount delay={0.32} />
+            </span>
             <RevealText as="span" text={`${role}.`} className={styles.role} onMount delay={0.45} />
           </h1>
 
