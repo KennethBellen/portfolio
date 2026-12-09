@@ -7,8 +7,9 @@ export const profile = {
   intro:
     "I'm a fourth-year Information Technology student at CCDI Sorsogon with a passion for building web and mobile applications. I work with technologies such as React Native, Laravel, and Supabase, developing practical and user-focused solutions. I enjoy exploring new technologies, improving my development skills, and turning ideas into functional applications. I'm continuously learning and looking forward to opportunities where I can contribute, collaborate, and grow as a developer.",
 
-  // photo
-  photo: '/me.jpg',
+  // photos
+  photo: '/selfie.jpg',
+  avatar: '/avatar.jpg',
 
   // about
   bio: [
