@@ -104,6 +104,11 @@ img {
     font-size: 1.6rem;
     margin-bottom: 24px;
   }
+
+  /* justified paragraphs */
+  main p {
+    text-align: justify;
+  }
 }
 
 .btn {

@@ -138,6 +138,8 @@
   font-size: 0.82rem;
   color: var(--accent);
   margin-bottom: 6px;
+  /* label, never justified */
+  text-align: left;
 }
 
 .title {
