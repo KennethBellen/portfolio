@@ -110,6 +110,17 @@
     margin-left: auto;
   }
 
+  /* smaller brand on phones */
+  .logo {
+    gap: 8px;
+    font-size: 0.95rem;
+  }
+
+  .avatar {
+    width: 34px;
+    height: 34px;
+  }
+
   .menuBtn {
     display: grid;
   }
